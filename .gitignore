@@ -1,0 +1,177 @@
+# =============================================================================
+# Classical Mechanics Distilled — .gitignore  (Physis L1)
+# =============================================================================
+
+# ── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+
+# Distribution / Packaging
+.Python
+build/
+dist/
+eggs/
+.eggs/
+*.egg-info/
+*.egg
+MANIFEST
+sdist/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ── Jupyter Notebook ─────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+profile_default/
+ipython_config.py
+
+# ── NumPy / SciPy / SymPy cache ──────────────────────────────────────────────
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.joblib
+
+# ── 역학 시뮬레이션 산출물 ──────────────────────────────────────────────────
+# 심플렉틱 적분 궤적, N체 보존량 추적, 위상공간 흐름, 푸앵카레 단면의 직렬화 결과
+phase_space_runs/
+nbody_runs/
+symplectic_traces/
+poincare_sections/
+lyapunov_logs/
+orbit_integrations/
+*.trajectory
+
+# ── Experiment outputs ───────────────────────────────────────────────────────
+# 생성된 그림 (각 챕터)
+# Ch1: 위상공간 도식 · 관성력 좌표 변환
+# Ch2: 이중진자/구면진자 운동방정식 · 라그랑주 궤적
+# Ch3: 뇌터 보존량 시간변화 · 면적속도 일정(케플러 2법칙)
+# Ch4: 위상공간 흐름 · 포아송 대수 · 리우빌 면적 보존
+# Ch5: 유효퍼텐셜 · 케플러 궤도·세차 · 강체 세차/장동 · 산란 단면적
+# Ch6: 작용-각 토러스 · KAM 토러스 붕괴 · 푸앵카레 단면 · 랴푸노프
+# Ch7: 심플렉틱 vs 오일러 에너지 표류 · N체 보존량 · 카오스 진단
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.pdf
+*.gif
+*.mp4
+
+# 결과 / 로그
+results/
+outputs/
+logs/
+runs/
+*.log
+*.csv
+*.tsv
+
+# ── Parameter / 초기조건 sweeps ──────────────────────────────────────────────
+# 섭동 세기 ε sweep · step size dt sweep · 초기조건 grid · 에너지 준위 sweep
+sweeps/
+ic_studies/
+energy_scans/
+*.db
+*.sqlite
+*.sqlite3
+
+# ── 대규모 시뮬레이션 cache ──────────────────────────────────────────────────
+sim_cache/
+monte_carlo_cache/
+batch_results/
+
+# ── IDE / Editor ─────────────────────────────────────────────────────────────
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+*.code-workspace
+*.swp
+*.swo
+*~
+\#*\#
+.\#*
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+.directory
+
+# ── Documentation build ──────────────────────────────────────────────────────
+docs/_build/
+docs/generated/
+site/
+.mkdocs_cache/
+
+# ── LaTeX / 수식 PDF 빌드 ────────────────────────────────────────────────────
+# 일부 문서가 .tex 로 증명·유도 수식 export 하는 경우 대비
+*.aux
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.toc
+*.out
+*.bbl
+*.blg
+*.dvi
+*.lof
+*.lot
+
+# ── Secrets / Credentials ────────────────────────────────────────────────────
+.env.local
+.env.*.local
+secrets.py
+credentials.json
+*.pem
+*.key
+
+# ── Test / lint cache ────────────────────────────────────────────────────────
+.hypothesis/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+
+# data/ 디렉토리 (참조 데이터 보존)
+data/
+datasets/
+raw/
+processed/
+!data/.gitkeep
